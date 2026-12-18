@@ -25,7 +25,11 @@
   .top img{height:34px;width:auto}
   .top a.back{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--soft)}
   .top a.back:hover{color:var(--cream)}
-  .head{background:var(--night2);padding:5rem 0 4rem;text-align:center}
+  .head{position:relative;overflow:hidden;background:var(--night2) url(/img/stage-night.jpg) 58% 55%/cover no-repeat;padding:6rem 0 5rem;text-align:center}
+  .head::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(21,16,14,.42) 0%,rgba(21,16,14,.22) 70%),linear-gradient(180deg,rgba(21,16,14,.15) 0%,rgba(21,16,14,0) 40%,rgba(21,16,14,.45) 100%)}
+  .head .wrap{position:relative;z-index:1}
+  .head h1,.head .dek{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+  .head .dek{color:var(--cream)}
   .head .logo{width:min(340px,72vw);margin:0 auto 2.6rem}
   .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:1rem;font-weight:600}
   h1,h2{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:400;line-height:1.12;letter-spacing:-.01em}
