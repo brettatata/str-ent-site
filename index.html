@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STR Entertainment | Stop and smell the roses</title>
+<meta name="claude:search" content="A one-page website for STR Entertainment, an independent concert promoter in Napa: a night concert crowd hero, warm serif type, an about section on cream paper with snapshot photos, a strip of artist close-ups, the Summer Sessions Live Napa series and a contact email.">
+<meta name="description" content="STR Entertainment is an independent concert promoter producing live music and comedy in Napa Valley and the Bay Area, including Summer Sessions Live Napa.">
+<meta property="og:title" content="STR Entertainment">
+<meta property="og:description" content="Independent concert promoter. Producer of Summer Sessions Live Napa.">
+<meta property="og:image" content="https://str-ent.com/img/hero-crowd.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/str-logo-h-white.png">
+<style>
+  :root{
+    --night:#15100e; --night2:#1e1714; --paper:#f4ede2;
+    --ink:#2a211d; --rose:#cf1d3b; --glow:#f1b866; --cream:#f6efe4; --soft:#c9bcae;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--night);color:var(--cream);font-family:"Libre Franklin","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  figure{margin:0}
+  a{color:inherit}
+  .wrap{width:min(1120px,88vw);margin:0 auto}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+  h2 em,h1 em{font-style:italic;color:var(--rose)}
+  .link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .2s,border-color .2s}
+  .link:hover{color:var(--rose);border-color:var(--rose)}
+
+  /* Hero */
+  .hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;background:url(img/hero-crowd.jpg) 70% 40%/cover no-repeat}
+  .hero::after{content:"";position:absolute;inset:0;background:
+     radial-gradient(ellipse at 50% 30%,rgba(21,16,14,0) 0%,rgba(21,16,14,.35) 60%,rgba(21,16,14,.7) 100%),
+     linear-gradient(180deg,rgba(21,16,14,.25) 0%,rgba(21,16,14,.1) 35%,rgba(21,16,14,.92) 82%,var(--night) 100%)}
+  .hero-in{position:relative;z-index:1;padding:0 0 5.5rem}
+  .hero-logo{width:min(300px,62vw);margin-bottom:2.2rem}
+  .hero h1{font-size:clamp(2.2rem,6vw,5.2rem);font-weight:300;font-style:italic;white-space:nowrap}
+  .hero p{margin-top:1.2rem;color:var(--soft);font-size:clamp(1rem,1.4vw,1.1rem)}
+  @media (min-width:1000px){.hero p{white-space:nowrap}}
+
+  /* Name change note */
+  .note-bar .wrap{border-top:1px solid rgba(246,239,228,.18);padding:1.5rem 0 2.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline}
+  .note-bar .dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--rose);margin-right:.7rem;transform:translateY(-1px)}
+  .note-bar span{font-family:"Fraunces",Georgia,serif;font-size:1.2rem}
+  .note-bar a{color:var(--glow);font-size:.95rem}
+
+  /* About on paper */
+  .about{background:var(--paper);color:var(--ink);padding:7rem 0 7.5rem}
+  .about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:5rem;align-items:center}
+  .about h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin-bottom:1.8rem}
+  .about p{color:#4a3d36;max-width:34rem}
+  .about p + p{margin-top:1.1rem}
+  .snaps{position:relative;height:min(620px,64vw)}
+  .snap{position:absolute;background:#fff;padding:10px 10px 12px;box-shadow:0 18px 40px rgba(42,33,29,.18),0 2px 6px rgba(42,33,29,.12)}
+  .snap img{width:100%;height:100%;object-fit:cover}
+  .snap.a{width:62%;height:78%;left:0;top:0;transform:rotate(-2.2deg)}
+  .snap.b{width:54%;height:66%;right:0;bottom:0;transform:rotate(2.6deg)}
+
+  /* Artists */
+  .artists{padding:7rem 0 6rem}
+  .artists header{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+  .artists h2{font-size:clamp(2rem,4vw,3.2rem)}
+  .artists header p{color:var(--soft);max-width:26rem}
+  .reel{display:grid;grid-template-columns:1.25fr .8fr 1fr;grid-template-rows:300px 300px;gap:14px}
+  .reel figure{position:relative;overflow:hidden;background:var(--night2)}
+  .reel img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .reel figure:hover img{transform:scale(1.035)}
+  .reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .8rem;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.05rem;background:linear-gradient(180deg,transparent,rgba(21,16,14,.78))}
+  .reel .r1{grid-row:1/3}
+  .reel .r1 img{object-position:62% center}
+  .reel .r2 img{object-position:center 20%}
+  .reel .r4 img{object-position:68% center}
+
+  /* Flagship */
+  .flagship{background:var(--night2);padding:7rem 0}
+  .flagship .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:5rem;align-items:center}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .duo img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .duo img:last-child{margin-top:3.5rem}
+  .flagship .logo{width:min(320px,70vw);margin-bottom:2rem}
+  .flagship h2{font-size:clamp(1.9rem,3.4vw,2.8rem);margin-bottom:1.4rem}
+  .flagship p{color:var(--soft)}
+  .flagship .next{margin-top:1.6rem;padding-left:1.1rem;border-left:2px solid var(--rose);color:var(--cream)}
+
+  /* Wide pair */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 0 0}
+  .pair img{width:100%;height:min(46vw,520px);object-fit:cover}
+
+  /* Contact */
+  .contact{background:var(--paper);color:var(--ink);padding:7rem 0;text-align:center}
+  .contact h2{font-size:clamp(2.4rem,5vw,4rem);font-style:italic;font-weight:300}
+  .contact p{color:#5a4b43;margin-top:.8rem}
+  .contact .mail{display:inline-block;margin-top:1.8rem;font-family:"Fraunces",Georgia,serif;font-size:clamp(1.4rem,2.6vw,2rem);text-decoration:none;border-bottom:2px solid var(--rose);padding-bottom:3px}
+  .contact .mail:hover{color:var(--rose)}
+
+  footer{padding:2.6rem 0;color:var(--soft);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  footer img{height:38px;width:auto}
+
+  @media (max-width:860px){
+    body{font-size:16px}
+    .hero h1{white-space:normal}
+    .about .wrap,.flagship .wrap{grid-template-columns:1fr;gap:3.5rem}
+    .snaps{height:110vw}
+    .reel{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:230px}
+    .reel .r1{grid-row:auto;grid-column:1/3;height:320px}
+    .about,.artists,.flagship,.contact{padding:4.5rem 0}
+    .pair{grid-template-columns:1fr}
+    .pair img{height:62vw}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bg" role="img" aria-label="A full house under string lights facing the lit stage at night"></div>
+  <div class="hero-in wrap">
+    <img class="hero-logo" src="img/str-logo-v-white.png" alt="STR Entertainment">
+    <h1>Stop and smell the roses.</h1>
+    <p>An independent concert promoter bringing world-class live music and comedy to Napa Valley and the Bay Area.</p>
+  </div>
+</header>
+
+<div class="note-bar">
+  <div class="wrap">
+    <span><i class="dot"></i>Summer Sessions is now Summer Sessions Live Napa.</span>
+    <a class="link" href="https://www.bluenotejazz.com/napa/summer-sessions-live-napa/">Read the announcement</a>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Taking the time for <em>what matters.</em></h2>
+      <p>STR Entertainment takes its name from a simple invitation: stop and smell the roses. An independent concert promoter, STR was born during the pandemic shutdown, when live music had to find new ways to reach people, producing drive-in concerts on the East Coast.</p>
+      <p>STR then brought that spirit west, producing outdoor concerts at Charles Krug Winery in St. Helena, partnering on the Oxbow RiverStage concerts in downtown Napa, and producing Summer Sessions at The Meritage Resort for the past four seasons. At its heart, STR is about taking the time for what matters: great music, good company and nights worth remembering.</p>
+    </div>
+    <div class="snaps">
+      <figure class="snap a"><img src="img/fans-bubbles.jpg" alt="A fan waving at the front rail as bubbles float over the crowd" style="object-position:60% 40%"></figure>
+      <figure class="snap b"><img src="img/fans-blue.jpg" alt="A fan in blue stage light, overcome with joy" style="object-position:55% 45%"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="artists" id="artists">
+  <div class="wrap">
+    <header>
+      <h2>Nights worth <em>remembering.</em></h2>
+      <p>Rock, jazz, R&amp;B, comedy, Latin and more, under the Napa sky.</p>
+    </header>
+    <div class="reel">
+      <figure class="r1"><img src="img/mavis.jpg" alt="Mavis Staples singing on stage"><figcaption>Mavis Staples</figcaption></figure>
+      <figure class="r2"><img src="img/gracejones.jpg" alt="Grace Jones in a spotlight"><figcaption>Grace Jones</figcaption></figure>
+      <figure class="r3"><img src="img/botti.jpg" alt="Chris Botti playing trumpet"><figcaption>Chris Botti</figcaption></figure>
+      <figure class="r4"><img src="img/murray.jpg" alt="Bill Murray singing on stage"><figcaption>Bill Murray</figcaption></figure>
+      <figure class="r5"><img src="img/roth.jpg" alt="David Lee Roth smiling at the crowd"><figcaption>David Lee Roth</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="flagship" id="summer-sessions-live-napa">
+  <div class="wrap">
+    <div class="duo">
+      <img src="img/dj-crowd.jpg" alt="A DJ's view of a packed lawn with hands in the air in front of The Meritage">
+      <img src="img/balcony.jpg" alt="Guests on a balcony overlooking the stage">
+    </div>
+    <div>
+      <img class="logo" src="img/sslive-logo-white.png" alt="Summer Sessions Live Napa">
+      <h2>Our flagship series.</h2>
+      <p>Summer Sessions Live Napa is a multi-genre outdoor concert series held each season on the Village Lawn at The Meritage Resort and Spa in Napa, California. Each season presents world-class performers spanning rock, jazz, R&amp;B, comedy, Latin and more, bringing world-class live entertainment to the heart of Napa Valley.</p>
+      <p class="next">The 2027 season brings improved seating, upgraded guest experiences and more world-class artists. First artists and on-sale dates are coming in the new year.</p>
+    </div>
+  </div>
+</section>
+
+<div class="pair" aria-label="Summer Sessions, day and night">
+  <img src="img/lawn.jpg" alt="Fans on the lawn in front of the stage in the afternoon">
+  <img src="img/lights.jpg" alt="Stage lights sweeping the sky under string lights">
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Say hello.</h2>
+    <p>General, press and partnership inquiries</p>
+    <a class="mail" href="mailto:info@str-ent.com">info@str-ent.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/str-logo-h-white.png" alt="STR Entertainment">
+    <span>&copy; 2026 STR Entertainment. Napa, California.</span>
+  </div>
+</footer>
+
+</body>
+</html>
